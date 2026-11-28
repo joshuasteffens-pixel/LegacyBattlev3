@@ -1,0 +1,555 @@
+# LegacyBattle loot tables
+#
+# Item syntax:  MATERIAL[*amount] [enchant:level] [potion:type] [dur:remaining_durability]
+#   enchant names are minecraft ids (thorns, protection, fire_aspect, knockback, sharpness, power, punch, flame, infinity)
+#   potion names are minecraft potion ids (harming, strong_healing, strong_poison, slowness, weakness, regeneration, ...)
+#   dur:5 means the item has 5 uses left.
+#
+# SOURCE: the pools below (outer / special / center-refill) follow the Minecraft Wiki's Battle page.
+# NOT DOCUMENTED (marked APPROXIMATION): the exact center-chest starting "kits", the starting food
+# counts, and the cumulative kpScore budgets the real game used when filling chests.
+# The FILL ALGORITHM is the documented one (roll a kit, then add stacks until the kpScore budget is hit);
+# the budgets are documented too, but most individual item scores are guesses. Add 'score:N' to any item to override.
+# If you have the real tables, edit this file - no recompiling needed.
+
+NORMAL:
+  bow-arrows: 5
+  outer-budget: 20          # (wiki) cumulative kpScore a regular chest is filled up to
+  special-budget: 18        # (wiki) high-value chests fill up to this, never exceeding it
+  center-budget: 20         # (wiki) center chests
+  outer-weapon-score: 10    # (wiki) wooden sword and bow are 10; the rest are assumed equal
+  outer-extra-score: 5      # (guess) real per-item scores were not readable
+  special-weapon-score: 8   # (guess)
+  special-armor-score: 6    # (guess)
+  special-extra-score: 3    # (guess)
+  center-kit-item-score: 4  # (guess)
+  center-food-score: 3      # (guess)
+  outer-weapons:
+    - "WOODEN_SHOVEL sharpness:2"
+    - "WOODEN_PICKAXE sharpness:1"
+    - "WOODEN_AXE"
+    - "WOODEN_SWORD"
+    - "BOW"
+  outer-extras:
+    - "GOLDEN_BOOTS protection:1"
+    - "GOLDEN_HELMET protection:1"
+    - "TIPPED_ARROW*3 potion:slowness"
+    - "TIPPED_ARROW*3 potion:weakness"
+    - "TIPPED_ARROW*2 potion:poison"
+    - "CHAINMAIL_BOOTS"
+    - "CHAINMAIL_LEGGINGS"
+    - "CHAINMAIL_CHESTPLATE"
+    - "CHAINMAIL_HELMET"
+    - "LEATHER_BOOTS"
+    - "LEATHER_LEGGINGS"
+    - "LEATHER_CHESTPLATE"
+    - "LEATHER_HELMET"
+    - "LINGERING_POTION potion:harming"
+    - "LINGERING_POTION potion:strong_healing"
+    - "SPLASH_POTION potion:harming"
+    - "SPLASH_POTION potion:slowness"
+    - "SPLASH_POTION potion:weakness"
+    - "SPLASH_POTION potion:strong_poison"
+    - "POTION potion:invisibility"
+    - "POTION potion:fire_resistance"
+    - "POTION potion:swiftness"
+    - "POTION potion:regeneration"
+    - "POTION potion:strong_healing"
+    - "COOKED_PORKCHOP"
+    - "APPLE"
+  special-weapons:
+    - "BOW infinity:1 dur:12"
+    - "TNT*3"
+    - "BOW flame:1"
+    - "BOW punch:1"
+    - "BOW power:1"
+    - "DIAMOND_SHOVEL knockback:2"
+    - "DIAMOND_PICKAXE"
+    - "IRON_AXE knockback:1"
+    - "STONE_SWORD fire_aspect:1"
+  special-armor:
+    - "IRON_BOOTS thorns:1"
+    - "IRON_LEGGINGS thorns:1"
+    - "IRON_CHESTPLATE thorns:1"
+    - "IRON_HELMET thorns:1"
+    - "GOLDEN_BOOTS protection:2"
+    - "GOLDEN_LEGGINGS protection:2"
+    - "GOLDEN_CHESTPLATE protection:2"
+    - "GOLDEN_HELMET protection:2"
+  special-extras:
+    - "TIPPED_ARROW*5 potion:poison"
+    - "GOLDEN_APPLE"
+    - "COOKED_PORKCHOP"
+    - "APPLE"
+  center-refill:
+    - "TOTEM_OF_UNDYING"
+    - "IRON_BOOTS thorns:1"
+    - "IRON_LEGGINGS thorns:1"
+    - "IRON_CHESTPLATE thorns:1"
+    - "IRON_HELMET thorns:1"
+    - "GOLDEN_BOOTS protection:2"
+    - "GOLDEN_LEGGINGS protection:2"
+    - "GOLDEN_CHESTPLATE protection:2"
+    - "GOLDEN_HELMET protection:2"
+    - "TNT*3"
+    - "BOW flame:1"
+    - "BOW punch:1"
+    - "BOW power:1"
+    - "DIAMOND_SHOVEL knockback:2"
+    - "DIAMOND_PICKAXE"
+    - "IRON_AXE knockback:1"
+    - "STONE_SWORD fire_aspect:1"
+    - "BOW"
+    - "WOODEN_AXE"
+    - "WOODEN_SWORD"
+    - "ARROW*5"
+    - "LINGERING_POTION potion:harming"
+    - "LINGERING_POTION potion:strong_healing"
+    - "SPLASH_POTION potion:harming"
+    - "SPLASH_POTION potion:weakness"
+    - "SPLASH_POTION potion:strong_poison"
+    - "POTION potion:invisibility"
+    - "POTION potion:swiftness"
+    - "POTION potion:regeneration"
+    - "POTION potion:strong_healing"
+    - "GOLDEN_APPLE"
+    - "COOKED_PORKCHOP"
+    - "APPLE"
+  # APPROXIMATION: real starting kits are not documented in the sources I could read.
+  center-kits:
+    - ["IRON_HELMET thorns:1", "IRON_CHESTPLATE thorns:1", "IRON_LEGGINGS thorns:1", "IRON_BOOTS thorns:1"]
+    - ["GOLDEN_HELMET protection:2", "GOLDEN_CHESTPLATE protection:2", "GOLDEN_LEGGINGS protection:2", "GOLDEN_BOOTS protection:2", "STONE_SWORD fire_aspect:1"]
+    - ["BOW power:1", "ARROW*8", "TNT*3", "SPLASH_POTION potion:harming"]
+    - ["DIAMOND_PICKAXE", "IRON_CHESTPLATE thorns:1", "POTION potion:strong_healing", "POTION potion:swiftness"]
+    - ["DIAMOND_SHOVEL knockback:2", "IRON_HELMET thorns:1", "IRON_BOOTS thorns:1", "LINGERING_POTION potion:strong_healing"]
+  center-food:           # APPROXIMATION: counts are a guess
+    - "APPLE*3"
+    - "COOKED_PORKCHOP*3"
+  center-food-pick: 0
+
+NO_ARMOR:
+  bow-arrows: 5
+  outer-budget: 20          # (wiki) cumulative kpScore a regular chest is filled up to
+  special-budget: 18        # (wiki) high-value chests fill up to this, never exceeding it
+  center-budget: 20         # (wiki) center chests
+  outer-weapon-score: 10    # (wiki) wooden sword and bow are 10; the rest are assumed equal
+  outer-extra-score: 5      # (guess) real per-item scores were not readable
+  special-weapon-score: 8   # (guess)
+  special-armor-score: 6    # (guess)
+  special-extra-score: 3    # (guess)
+  center-kit-item-score: 4  # (guess)
+  center-food-score: 3      # (guess)
+  outer-weapons:
+    - "WOODEN_SHOVEL sharpness:2"
+    - "WOODEN_PICKAXE sharpness:1"
+    - "WOODEN_AXE"
+    - "WOODEN_SWORD"
+    - "BOW"
+  outer-extras:
+    - "TIPPED_ARROW*3 potion:slowness"
+    - "TIPPED_ARROW*3 potion:weakness"
+    - "TIPPED_ARROW*2 potion:poison"
+    - "LINGERING_POTION potion:harming"
+    - "LINGERING_POTION potion:strong_healing"
+    - "SPLASH_POTION potion:harming"
+    - "SPLASH_POTION potion:slowness"
+    - "SPLASH_POTION potion:weakness"
+    - "SPLASH_POTION potion:strong_poison"
+    - "POTION potion:invisibility"
+    - "POTION potion:fire_resistance"
+    - "POTION potion:swiftness"
+    - "POTION potion:regeneration"
+    - "POTION potion:strong_healing"
+    - "COOKED_PORKCHOP"
+    - "APPLE"
+  special-weapons:
+    - "BOW infinity:1 dur:12"
+    - "TNT*3"
+    - "BOW flame:1"
+    - "BOW punch:1"
+    - "BOW power:1"
+    - "DIAMOND_SHOVEL knockback:2"
+    - "DIAMOND_PICKAXE"
+    - "IRON_AXE knockback:1"
+    - "STONE_SWORD fire_aspect:1"
+  special-armor: []
+  special-extras:
+    - "TIPPED_ARROW*5 potion:poison"
+    - "GOLDEN_APPLE"
+    - "COOKED_PORKCHOP"
+    - "APPLE"
+  center-refill:
+    - "TOTEM_OF_UNDYING"
+    - "TNT*3"
+    - "BOW flame:1"
+    - "BOW punch:1"
+    - "BOW power:1"
+    - "DIAMOND_SHOVEL knockback:2"
+    - "DIAMOND_PICKAXE"
+    - "IRON_AXE knockback:1"
+    - "STONE_SWORD fire_aspect:1"
+    - "BOW"
+    - "WOODEN_AXE"
+    - "WOODEN_SWORD"
+    - "ARROW*5"
+    - "LINGERING_POTION potion:harming"
+    - "LINGERING_POTION potion:strong_healing"
+    - "SPLASH_POTION potion:harming"
+    - "SPLASH_POTION potion:weakness"
+    - "SPLASH_POTION potion:strong_poison"
+    - "POTION potion:invisibility"
+    - "POTION potion:swiftness"
+    - "POTION potion:regeneration"
+    - "POTION potion:strong_healing"
+    - "GOLDEN_APPLE"
+    - "COOKED_PORKCHOP"
+    - "APPLE"
+    - "IRON_SHOVEL"
+    - "STONE_PICKAXE"
+    - "FISHING_ROD knockback:1"
+  # APPROXIMATION
+  center-kits:
+    - ["DIAMOND_PICKAXE", "POTION potion:strong_leaping", "POTION potion:swiftness"]
+    - ["BOW power:1", "ARROW*8", "TNT*3"]
+    - ["STONE_SWORD fire_aspect:1", "IRON_AXE knockback:1", "SPLASH_POTION potion:harming"]
+    - ["DIAMOND_SHOVEL knockback:2", "POTION potion:strong_healing", "IRON_PICKAXE"]
+  center-food:
+    - "APPLE*3"
+    - "COOKED_PORKCHOP*3"
+  center-food-pick: 0
+
+HIGH_POWER:
+  bow-arrows: 5
+  outer-budget: 20          # (wiki) cumulative kpScore a regular chest is filled up to
+  special-budget: 18        # (wiki) high-value chests fill up to this, never exceeding it
+  center-budget: 20         # (wiki) center chests
+  outer-weapon-score: 10    # (wiki) wooden sword and bow are 10; the rest are assumed equal
+  outer-extra-score: 5      # (guess) real per-item scores were not readable
+  special-weapon-score: 8   # (guess)
+  special-armor-score: 6    # (guess)
+  special-extra-score: 3    # (guess)
+  center-kit-item-score: 4  # (guess)
+  center-food-score: 3      # (guess)
+  outer-weapons:
+    - "DIAMOND_SHOVEL sharpness:2"
+    - "DIAMOND_PICKAXE sharpness:1"
+    - "DIAMOND_AXE"
+    - "DIAMOND_SWORD"
+    - "BOW"
+  outer-extras:
+    - "TIPPED_ARROW*5 potion:slowness"
+    - "TIPPED_ARROW*5 potion:weakness"
+    - "TIPPED_ARROW*3 potion:poison"
+    - "DIAMOND_BOOTS"
+    - "DIAMOND_LEGGINGS"
+    - "DIAMOND_CHESTPLATE"
+    - "DIAMOND_HELMET"
+    - "IRON_BOOTS"
+    - "IRON_LEGGINGS"
+    - "IRON_CHESTPLATE"
+    - "IRON_HELMET"
+    - "LINGERING_POTION potion:harming"
+    - "LINGERING_POTION potion:strong_healing"
+    - "SPLASH_POTION potion:harming"
+    - "SPLASH_POTION potion:strong_poison"
+    - "POTION potion:invisibility"
+    - "POTION potion:swiftness"
+    - "POTION potion:regeneration"
+    - "POTION potion:strong_healing"
+    - "RABBIT_STEW"
+    - "COOKED_MUTTON"
+  special-weapons:
+    - "BOW infinity:1"
+    - "TNT*5"
+    - "BOW flame:1"
+    - "BOW punch:2"
+    - "BOW power:5"
+    - "DIAMOND_SHOVEL knockback:2 fire_aspect:1"
+    - "DIAMOND_PICKAXE sharpness:5"
+    - "DIAMOND_AXE knockback:1"
+    - "DIAMOND_SWORD fire_aspect:1"
+  special-armor:
+    - "IRON_BOOTS thorns:2"
+    - "IRON_LEGGINGS thorns:2"
+    - "IRON_CHESTPLATE thorns:2"
+    - "IRON_HELMET thorns:2"
+    - "GOLDEN_BOOTS protection:3"
+    - "GOLDEN_LEGGINGS protection:3"
+    - "GOLDEN_CHESTPLATE protection:3"
+    - "GOLDEN_HELMET protection:3"
+  special-extras:
+    - "TIPPED_ARROW*5 potion:poison"
+    - "GOLDEN_APPLE"
+    - "RABBIT_STEW"
+    - "COOKED_MUTTON"
+  center-refill:
+    - "TOTEM_OF_UNDYING"
+    - "IRON_BOOTS thorns:2"
+    - "IRON_LEGGINGS thorns:2"
+    - "IRON_CHESTPLATE thorns:2"
+    - "IRON_HELMET thorns:2"
+    - "GOLDEN_BOOTS protection:3"
+    - "GOLDEN_LEGGINGS protection:3"
+    - "GOLDEN_CHESTPLATE protection:3"
+    - "GOLDEN_HELMET protection:3"
+    - "TNT*5"
+    - "BOW flame:1"
+    - "BOW punch:2"
+    - "BOW infinity:1"
+    - "DIAMOND_SHOVEL knockback:2"
+    - "DIAMOND_PICKAXE"
+    - "DIAMOND_AXE knockback:1"
+    - "BOW power:1"
+    - "IRON_SWORD fire_aspect:1"
+    - "DIAMOND_AXE"
+    - "DIAMOND_SWORD"
+    - "ARROW*8"
+    - "LINGERING_POTION potion:harming"
+    - "LINGERING_POTION potion:strong_healing"
+    - "SPLASH_POTION potion:harming"
+    - "SPLASH_POTION potion:weakness"
+    - "SPLASH_POTION potion:strong_poison"
+    - "POTION potion:invisibility"
+    - "POTION potion:swiftness"
+    - "POTION potion:regeneration"
+    - "POTION potion:strong_healing"
+    - "COOKED_MUTTON"
+    - "RABBIT_STEW"
+    - "GOLDEN_APPLE"
+  # APPROXIMATION
+  center-kits:
+    - ["DIAMOND_HELMET", "DIAMOND_CHESTPLATE", "DIAMOND_LEGGINGS", "DIAMOND_BOOTS"]
+    - ["IRON_HELMET thorns:2", "IRON_CHESTPLATE thorns:2", "IRON_LEGGINGS thorns:2", "IRON_BOOTS thorns:2", "IRON_SWORD fire_aspect:1"]
+    - ["BOW power:1 punch:2", "ARROW*8", "TNT*5", "SPLASH_POTION potion:harming"]
+    - ["DIAMOND_SWORD", "GOLDEN_CHESTPLATE protection:3", "POTION potion:strong_healing", "POTION potion:swiftness"]
+  center-food:
+    - "RABBIT_STEW*3"
+    - "COOKED_MUTTON*3"
+  center-food-pick: 0
+
+DECAYED:
+  bow-arrows: 5
+  outer-budget: 20          # (wiki) cumulative kpScore a regular chest is filled up to
+  special-budget: 18        # (wiki) high-value chests fill up to this, never exceeding it
+  center-budget: 20         # (wiki) center chests
+  outer-weapon-score: 10    # (wiki) wooden sword and bow are 10; the rest are assumed equal
+  outer-extra-score: 5      # (guess) real per-item scores were not readable
+  special-weapon-score: 8   # (guess)
+  special-armor-score: 6    # (guess)
+  special-extra-score: 3    # (guess)
+  center-kit-item-score: 4  # (guess)
+  center-food-score: 3      # (guess)
+  outer-weapons:
+    - "WOODEN_SHOVEL sharpness:2 dur:11"
+    - "WOODEN_PICKAXE sharpness:1 dur:11"
+    - "WOODEN_AXE dur:11"
+    - "WOODEN_SWORD dur:5"
+    - "BOW dur:8"
+  outer-extras:
+    - "GOLDEN_BOOTS protection:1 dur:12"
+    - "GOLDEN_HELMET protection:1 dur:13"
+    - "TIPPED_ARROW*3 potion:slowness"
+    - "TIPPED_ARROW*3 potion:weakness"
+    - "TIPPED_ARROW*2 potion:poison"
+    - "CHAINMAIL_BOOTS dur:11"
+    - "CHAINMAIL_LEGGINGS dur:11"
+    - "CHAINMAIL_CHESTPLATE dur:11"
+    - "CHAINMAIL_HELMET dur:11"
+    - "LEATHER_BOOTS dur:11"
+    - "LEATHER_LEGGINGS dur:11"
+    - "LEATHER_CHESTPLATE dur:11"
+    - "LEATHER_HELMET dur:11"
+    - "LINGERING_POTION potion:harming"
+    - "LINGERING_POTION potion:strong_healing"
+    - "SPLASH_POTION potion:harming"
+    - "SPLASH_POTION potion:slowness"
+    - "SPLASH_POTION potion:weakness"
+    - "SPLASH_POTION potion:strong_poison"
+    - "POTION potion:invisibility"
+    - "POTION potion:fire_resistance"
+    - "POTION potion:swiftness"
+    - "POTION potion:regeneration"
+    - "POTION potion:strong_healing"
+    - "COOKED_PORKCHOP"
+    - "APPLE"
+  special-weapons:
+    - "BOW infinity:1 dur:15"
+    - "TNT*3"
+    - "BOW flame:1 dur:5"
+    - "BOW punch:1 dur:5"
+    - "BOW power:1 dur:5"
+    - "DIAMOND_SHOVEL knockback:2 dur:5"
+    - "DIAMOND_PICKAXE dur:5"
+    - "IRON_AXE knockback:1 dur:11"
+    - "STONE_SWORD fire_aspect:1 dur:5"
+  special-armor:
+    - "IRON_BOOTS thorns:1 dur:11"
+    - "IRON_LEGGINGS thorns:1 dur:11"
+    - "IRON_CHESTPLATE thorns:1 dur:11"
+    - "IRON_HELMET thorns:1 dur:11"
+    - "GOLDEN_BOOTS protection:2 dur:12"
+    - "GOLDEN_LEGGINGS protection:2 dur:11"
+    - "GOLDEN_CHESTPLATE protection:2 dur:13"
+    - "GOLDEN_HELMET protection:2 dur:13"
+  special-extras:
+    - "TIPPED_ARROW*5 potion:poison"
+    - "GOLDEN_APPLE"
+    - "COOKED_PORKCHOP"
+    - "APPLE"
+  center-refill:
+    - "TOTEM_OF_UNDYING"
+    - "IRON_BOOTS thorns:1 dur:11"
+    - "IRON_LEGGINGS thorns:1 dur:11"
+    - "IRON_CHESTPLATE thorns:1 dur:11"
+    - "IRON_HELMET thorns:1 dur:11"
+    - "GOLDEN_BOOTS protection:2 dur:11"
+    - "GOLDEN_LEGGINGS protection:2 dur:11"
+    - "GOLDEN_CHESTPLATE protection:2 dur:13"
+    - "GOLDEN_HELMET protection:2 dur:13"
+    - "TNT*3"
+    - "BOW flame:1 dur:5"
+    - "BOW punch:1 dur:5"
+    - "BOW power:1 dur:5"
+    - "DIAMOND_SHOVEL knockback:2 dur:5"
+    - "DIAMOND_PICKAXE dur:5"
+    - "IRON_AXE knockback:1 dur:12"
+    - "STONE_SWORD fire_aspect:1 dur:5"
+    - "BOW dur:8"
+    - "WOODEN_AXE dur:11"
+    - "WOODEN_SWORD dur:5"
+    - "ARROW*5"
+    - "LINGERING_POTION potion:harming"
+    - "LINGERING_POTION potion:strong_healing"
+    - "SPLASH_POTION potion:harming"
+    - "SPLASH_POTION potion:weakness"
+    - "SPLASH_POTION potion:strong_poison"
+    - "POTION potion:invisibility"
+    - "POTION potion:swiftness"
+    - "POTION potion:regeneration"
+    - "POTION potion:strong_healing"
+    - "GOLDEN_APPLE"
+    - "COOKED_PORKCHOP"
+    - "APPLE"
+  # APPROXIMATION
+  center-kits:
+    - ["IRON_HELMET thorns:1 dur:11", "IRON_CHESTPLATE thorns:1 dur:11", "IRON_LEGGINGS thorns:1 dur:11", "IRON_BOOTS thorns:1 dur:11"]
+    - ["BOW power:1 dur:5", "ARROW*8", "TNT*3"]
+    - ["STONE_SWORD fire_aspect:1 dur:5", "GOLDEN_CHESTPLATE protection:2 dur:13", "SPLASH_POTION potion:harming"]
+    - ["DIAMOND_PICKAXE dur:5", "POTION potion:strong_healing", "POTION potion:swiftness"]
+  center-food:
+    - "APPLE*3"
+    - "COOKED_PORKCHOP*3"
+  center-food-pick: 0
+
+FOOD_CENTRAL:
+  bow-arrows: 5
+  outer-budget: 20          # (wiki) cumulative kpScore a regular chest is filled up to
+  special-budget: 18        # (wiki) high-value chests fill up to this, never exceeding it
+  center-budget: 20         # (wiki) center chests
+  outer-weapon-score: 10    # (wiki) wooden sword and bow are 10; the rest are assumed equal
+  outer-extra-score: 5      # (guess) real per-item scores were not readable
+  special-weapon-score: 8   # (guess)
+  special-armor-score: 6    # (guess)
+  special-extra-score: 3    # (guess)
+  center-kit-item-score: 4  # (guess)
+  center-food-score: 3      # (guess)
+  outer-weapons:
+    - "WOODEN_SHOVEL sharpness:2"
+    - "WOODEN_PICKAXE sharpness:1"
+    - "WOODEN_AXE"
+    - "WOODEN_SWORD"
+    - "BOW"
+  outer-extras:                # no food or potions in outer chests in this set
+    - "GOLDEN_BOOTS protection:1"
+    - "GOLDEN_HELMET protection:1"
+    - "TIPPED_ARROW*3 potion:slowness"
+    - "TIPPED_ARROW*3 potion:weakness"
+    - "TIPPED_ARROW*2 potion:poison"
+    - "CHAINMAIL_BOOTS"
+    - "CHAINMAIL_LEGGINGS"
+    - "CHAINMAIL_CHESTPLATE"
+    - "CHAINMAIL_HELMET"
+    - "LEATHER_BOOTS"
+    - "LEATHER_LEGGINGS"
+    - "LEATHER_CHESTPLATE"
+    - "LEATHER_HELMET"
+  special-weapons:
+    - "BOW infinity:1 dur:12"
+    - "TNT*3"
+    - "BOW flame:1"
+    - "BOW punch:1"
+    - "BOW power:1"
+    - "DIAMOND_SHOVEL knockback:2"
+    - "DIAMOND_PICKAXE"
+    - "IRON_AXE knockback:1"
+    - "STONE_SWORD fire_aspect:1"
+  special-armor:
+    - "IRON_BOOTS thorns:1"
+    - "IRON_LEGGINGS thorns:1"
+    - "IRON_CHESTPLATE thorns:1"
+    - "IRON_HELMET thorns:1"
+    - "GOLDEN_BOOTS protection:2"
+    - "GOLDEN_LEGGINGS protection:2"
+    - "GOLDEN_CHESTPLATE protection:2"
+    - "GOLDEN_HELMET protection:2"
+  special-extras:
+    - "TIPPED_ARROW*5 potion:poison"
+  center-refill:
+    - "LINGERING_POTION potion:harming"
+    - "LINGERING_POTION potion:strong_healing"
+    - "SPLASH_POTION potion:harming"
+    - "SPLASH_POTION potion:weakness"
+    - "SPLASH_POTION potion:strong_poison"
+    - "POTION potion:invisibility"
+    - "POTION potion:swiftness"
+    - "POTION potion:regeneration"
+    - "POTION potion:strong_healing"
+    - "BEETROOT"
+    - "ROTTEN_FLESH"
+    - "MUSHROOM_STEW"
+    - "COOKIE"
+    - "BAKED_POTATO"
+    - "COOKED_RABBIT"
+    - "COOKED_CHICKEN"
+    - "GOLDEN_APPLE"
+    - "APPLE"
+    - "GOLDEN_CARROT"
+    - "COOKED_MUTTON"
+    - "BEETROOT_SOUP"
+    - "COOKED_BEEF"
+    - "COOKED_PORKCHOP"
+    - "RABBIT_STEW"
+  # APPROXIMATION
+  center-kits:
+    - ["IRON_HELMET thorns:1", "IRON_CHESTPLATE thorns:1", "IRON_LEGGINGS thorns:1", "IRON_BOOTS thorns:1"]
+    - ["STONE_SWORD fire_aspect:1", "BOW power:1", "ARROW*8", "TNT*3"]
+    - ["DIAMOND_PICKAXE", "GOLDEN_CHESTPLATE protection:2", "GOLDEN_HELMET protection:2"]
+  # Wiki: food is chosen from this pool and placed in addition to the kit.
+  center-food:
+    - "RABBIT_STEW"
+    - "COOKED_PORKCHOP*2"
+    - "COOKED_BEEF*2"
+    - "BEETROOT_SOUP"
+    - "COOKED_MUTTON*2"
+    - "GOLDEN_CARROT*2"
+    - "APPLE*2"
+    - "GOLDEN_APPLE"
+    - "COOKED_CHICKEN*2"
+    - "COOKED_RABBIT*2"
+    - "BAKED_POTATO*2"
+    - "COOKIE*4"
+    - "MUSHROOM_STEW"
+    - "ROTTEN_FLESH*2"
+    - "BEETROOT*3"
+  center-food-pick: 4
+
+# The Halloween map has one chest that always holds these items, whatever the loot mode (wiki).
+# Mark it with:  /battle chest <arena> fixed
+FIXED_HALLOWEEN:
+  - "APPLE*4"
+  - "IRON_SWORD"
+  - "WOODEN_SHOVEL"
+  - "SPLASH_POTION potion:healing"
+  - "SPLASH_POTION potion:harming"
+  - "LEATHER_CHESTPLATE"
+  - "LEATHER_LEGGINGS"

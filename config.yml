@@ -1,0 +1,40 @@
+# LegacyBattle config
+# Values marked (wiki) come from documented Legacy Console Edition behavior.
+# Values marked (guess) are NOT documented anywhere I could find - tune them to taste.
+
+hub-world: lobby          # world players are sent to after a round / when they leave
+hub-gamemode: ADVENTURE
+
+min-players: 2            # players needed before the lobby countdown starts
+max-players: 8            # also capped by the number of pedestals (spawns) you register
+
+lobby-countdown: 20       # (guess) seconds in the waiting lobby once min-players is reached
+prestart-seconds: 10      # (guess) frozen on pedestals before the grace period
+grace-seconds: 20         # (wiki) 15s in the feature list, raised to 20s in TU38. No PvP.
+restock-interval: 30      # (wiki) every 30 seconds...
+restock-chests: 4         # (wiki) ...4 randomly selected chests are restocked
+restock-nearby-radius: 6  # chests with a player this close are less likely to refill
+restock-nearby-skip: 0.7  # (guess) chance to skip a chest that has a player nearby
+showdown-after: 600       # (guess) seconds into the round before Showdown begins
+showdown-duration: 120    # (guess) Showdown countdown; winner = most kills when it ends
+end-delay: 10             # seconds the leaderboard stays up before everyone is sent to the hub
+
+take-everything: true     # (wiki) sneak + right-click a chest to take all items at once
+tnt-breaks-blocks: false  # keeps maps intact so no map reset is needed
+block-commands: true      # block other commands for non-admins while in a game
+
+# ---- map sizes (wiki: Small at 2-4 players, Large at 5-8, Large+ at 9-16) ----
+size-small-max: 4         # up to this many players -> a SMALL variant of the map group
+size-large-max: 8         # up to this many -> LARGE; above -> LARGE_PLUS
+
+# ---- spectators ----
+spectator-solid-blocks: true   # (wiki) spectators can't pass through blocks (but can fit one-block gaps)
+
+# ---- sprint fix: Battle lets you sprint at low hunger, vanilla clients don't ----
+sprint-fix: true          # shows a fake food level (7) to the client while real food is 1-6 so sprinting still works
+
+# ---- effects (set any to false to turn it off) ----
+boss-bar: true            # phase/timer bar at the top of the screen
+death-lightning: true     # lightning effect where a player is eliminated
+restock-particles: true   # sparkles above chests that just refilled
+winner-fireworks: true    # fireworks over the winner(s) at the end

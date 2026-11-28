@@ -1,0 +1,16 @@
+name: LegacyBattle
+version: 1.0.0
+main: com.legacycraft.battle.BattlePlugin
+api-version: '26.3'
+description: Recreation of the Legacy Console Edition Battle minigame
+commands:
+  battle:
+    description: Legacy Battle commands
+    usage: /battle <join|leave|list|...>
+permissions:
+  battle.play:
+    description: Join and leave Battle games
+    default: true
+  battle.admin:
+    description: Create and manage arenas
+    default: op
